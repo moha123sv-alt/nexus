@@ -1,0 +1,272 @@
+{
+ "format": 1,
+ "note": "خطوة بيانات: يُقرأ هذا البيان عند التحميل المسبق. ولكل كتاب مقاطع (parts): ملف واحد أو أكثر، ولكل مقطع بصمته وصفحاته. والمجلد أو الجزء جزء من الصفحة المعروضة.",
+ "books": [
+  {
+   "id": "book-مقالات-الإسلاميين-ج1",
+   "file": "data/books/مقالات-الإسلاميين-ج1.pdf",
+   "title": "مقالات الإسلاميين واختلاف المصلين — الجزء الأول",
+   "author": "أبو الحسن الأشعري",
+   "edition": "ت محمد محيي الدين عبد الحميد",
+   "pages": 366,
+   "bytes": 5580038,
+   "sha256": "283f810183579da2d9908d2a6c9b7f29eb8d73cd6e99ec1deab2d8946c0cf7f3",
+   "mime": "application/pdf"
+  },
+  {
+   "id": "book-العواصم-من-القواصم",
+   "file": "data/books/العواصم-من-القواصم.pdf",
+   "title": "العواصم من القواصم",
+   "author": "ابن العربي",
+   "edition": "ت عمار طالبي",
+   "pages": 424,
+   "bytes": 8577281,
+   "sha256": "2be46c0131f06304db32d6c7d40f09843e49e6d489d906dd6c585c296bf54f62",
+   "mime": "application/pdf"
+  },
+  {
+   "id": "book-الإبانة-عن-أصول-الديانة",
+   "file": "data/books/الإبانة-عن-أصول-الديانة.pdf",
+   "title": "الإبانة عن أصول الديانة",
+   "author": "أبو الحسن الأشعري",
+   "edition": "ت فوقية حسين محمود",
+   "pages": 538,
+   "bytes": 10581754,
+   "sha256": "99edc52dae89fc2a150ed5edf9c6cf8d5a167cbf60809d2839fb8abed29a1261",
+   "mime": "application/pdf"
+  },
+  {
+   "id": "book-مناهج-النقد-المعاصر",
+   "file": "data/books/مناهج-النقد-المعاصر.pdf",
+   "title": "مناهج النقد المعاصر",
+   "author": "صلاح فضل",
+   "edition": null,
+   "pages": 207,
+   "bytes": 6866936,
+   "sha256": "6b6769e00be9b0dff06dff7a9f85a6ab83bc259cea0e6e4582822aeef4f2d932",
+   "mime": "application/pdf"
+  },
+  {
+   "id": "book-اللمع",
+   "file": "data/books/اللمع-في-الرد-على-أهل-الزيغ.pdf",
+   "title": "اللمع في الرد على أهل الزيغ والبدع",
+   "author": "أبو الحسن الأشعري",
+   "edition": "ت حمودة غرابة",
+   "publisher": "مكتبة الخانجي، القاهرة",
+   "year": 1955,
+   "pages": 144,
+   "printedFirst": 1,
+   "printedLast": 136,
+   "pageOffset": 4,
+   "pagesSource": "verified",
+   "bytes": 10119083,
+   "sha256": "e1df735fd806cc22c6fd1705332c789a93da534146336fa6701a6ca3f5aa969c",
+   "mime": "application/pdf",
+   "note": "صفحة الملف = الصفحة المطبوعة + 4. وأربع صفحات أولى مقدمة وأربع أخيرة خاتمة. والنسخة الشائعة من هذه الطبعة ناقصة (الصفحات المطبوعة 32–64)، فلا تُستبدل بنسخة أخرى من الطبعة نفسها إلا بمطابقة البصمة."
+  },
+  {
+   "id": "book-المغني-ج4",
+   "title": "المغني — الجزء الرابع",
+   "author": "ابن قدامة",
+   "edition": "ت عبد الله بن عبد المحسن التركي وعبد الفتاح محمد الحلو",
+   "publisher": "دار عالم الكتب، الرياض",
+   "pages": 540,
+   "printedFirst": 1,
+   "printedLast": 540,
+   "pageOffset": 0,
+   "pagesSource": "verified",
+   "editionRole": "cited",
+   "note": "صفحة الملف = الصفحة المطبوعة واحداً بواحد (قيس عند 5 و250 و539). والجزء يبدأ بالمطبوع 5 «كتاب الزكاة» وينتهي عند 496، ثم الفهرس إلى 539.",
+   "file": "data/books/المغني-ج4.pdf",
+   "bytes": 9913137,
+   "sha256": "ccc6596676226897529ec7b8f494869cb8268a932dfb86b2c9b961b814d29e5b",
+   "mime": "application/pdf"
+  },
+  {
+   "id": "book-أصول-السنة",
+   "title": "أصول السنة",
+   "author": "أحمد بن حنبل",
+   "edition": "رواية عبدوس بن مالك العطار، ت الوليد بن محمد بن سيف النصر",
+   "publisher": "مكتبة دار التراث، القاهرة",
+   "year": "1416هـ/1996",
+   "pages": 96,
+   "printedFirst": 1,
+   "printedLast": 96,
+   "pageOffset": 0,
+   "pagesSource": "entered",
+   "editionRole": "reading-copy",
+   "note": "نسخة قراءة لطبعة أخرى كاملة (96 صفحة). وورقته يستشهد بطبعة دار المنار 1411هـ (63 صفحة) ولا يوجد لها ملف. فأرقام صفحات هذا الملف ليست أرقام ورقته، ولا يجوز أن تُقرأ كأنها منها.",
+   "file": "data/books/أصول-السنة.pdf",
+   "bytes": 1683771,
+   "sha256": "449adea1af54329292ff3a2af07ec9a994d6ede2386ecf5952929f5e6f51885b",
+   "mime": "application/pdf"
+  },
+  {
+   "id": "book-الملل-والنحل",
+   "title": "الملل والنحل",
+   "author": "الشهرستاني",
+   "edition": "ت محمد سيد كيلاني",
+   "publisher": "مصطفى البابي الحلبي، القاهرة",
+   "year": 1968,
+   "parts": [
+    {
+     "file": "الملل-والنحل.pdf",
+     "bytes": 22075038,
+     "pages": 388,
+     "sha256": "1aadb357fff49aa44dc46fcb94bdfbd2bffc9f5be88a7d0126767f2bae0d756f",
+     "stored": true,
+     "path": "data/books/الملل-والنحل.pdf"
+    }
+   ],
+   "pages": 388,
+   "pagesSource": "verified",
+   "editionRole": "cited",
+   "bytesPresent": true,
+   "note": "الجزآن في مجلد واحد مع ذيل الكيلاني.",
+   "origin": "preload"
+  },
+  {
+   "id": "book-التمهيد",
+   "title": "التمهيد في الرد على الملحدين المعطلة والرافضة والخوارج والمعتزلة",
+   "author": "الباقلاني",
+   "edition": "ضبطه وقدم له محمد محمود الخضيري ومحمد عبد الهادي أبو ريدة",
+   "publisher": "دار الفكر العربي",
+   "parts": [
+    {
+     "file": "التمهيد.pdf",
+     "bytes": 20800283,
+     "pages": 292,
+     "sha256": "28113cad12cf56c30d9db781db312c6d799522ab7637ecaebf14522595819c08",
+     "stored": true,
+     "path": "data/books/التمهيد.pdf"
+    }
+   ],
+   "pages": 292,
+   "pagesSource": "verified",
+   "editionRole": "cited",
+   "bytesPresent": true,
+   "origin": "preload",
+   "imprint": "دار الفكر العربي، القاهرة",
+   "yearNote": "لا سنة طبع على صفحة العنوان. ومقدمة المحققين مؤرخة «القاهرة، ٢٥ جمادى الآخرة ١٣٦٦هـ / ١٦ مايو ١٩٤٧م»، فلا تُكتب سنة الطبعة."
+  },
+  {
+   "id": "book-الفصل",
+   "title": "الفصل في الملل والأهواء والنحل",
+   "author": "ابن حزم",
+   "edition": "ت محمد إبراهيم نصر وعبد الرحمن عميرة",
+   "publisher": "دار الجيل",
+   "editionNumber": 2,
+   "parts": [
+    {
+     "file": "fsl1.pdf",
+     "volume": 1,
+     "bytes": 8032571,
+     "pages": 376,
+     "sha256": "e0ee322320c8352e27c11931f6d24601d91495bbd2fd93596932b3c62344cd1a",
+     "stored": true,
+     "path": "data/books/fsl1.pdf"
+    },
+    {
+     "file": "fsl2.pdf",
+     "volume": 2,
+     "bytes": 7225182,
+     "pages": 424,
+     "sha256": "0ba5d14697604bcf6f2f39bf452050ffa66ec73644050edb7616073976090218",
+     "stored": true,
+     "path": "data/books/fsl2.pdf"
+    },
+    {
+     "file": "fsl3.pdf",
+     "volume": 3,
+     "bytes": 8182991,
+     "pages": 364,
+     "sha256": "37484b1376dfd422c08e86fd3916301fed3bd9da0763efc4209898bbaa10943b",
+     "stored": true,
+     "path": "data/books/fsl3.pdf"
+    },
+    {
+     "file": "fsl4.pdf",
+     "volume": 4,
+     "bytes": 6251015,
+     "pages": 288,
+     "sha256": "37356036001d25ebfa2895c40ee8de5245dcba80229e2e21c1b50b173ab33430",
+     "stored": true,
+     "path": "data/books/fsl4.pdf"
+    },
+    {
+     "file": "fsl5.pdf",
+     "volume": 5,
+     "bytes": 7141549,
+     "pages": 317,
+     "sha256": "0472f3c42f704d7862f1de2592578d6add9d4f17a094bb1e051a40da8ab48c89",
+     "stored": true,
+     "path": "data/books/fsl5.pdf"
+    }
+   ],
+   "pages": 1769,
+   "pagesSource": "verified",
+   "editionRole": "cited",
+   "bytesPresent": true,
+   "note": "خمسة مجلدات، ولكل مجلد ترقيم صفحاته. والاستشهاد يقول «الفصل ج3 ص…»، فالمجلد جزء من الصفحة المعروضة لا حاشية.",
+   "origin": "preload"
+  },
+  {
+   "id": "book-الإرشاد",
+   "title": "الإرشاد إلى قواطع الأدلة في أصول الاعتقاد",
+   "author": "إمام الحرمين الجويني",
+   "edition": "ت محمد يوسف موسى وعلي عبد المنعم عبد الحميد",
+   "publisher": "مكتبة الخانجي، القاهرة",
+   "year": 1950,
+   "parts": [
+    {
+     "file": "irshad-00.pdf",
+     "part": 1,
+     "bytes": 1093327,
+     "pages": 26,
+     "sha256": "fb7d8c71e95b3fcb70c954d86f3cc5cdc1428e39b111ccfac3c4c5638ddc91d6",
+     "stored": true,
+     "path": "data/books/irshad-00.pdf"
+    },
+    {
+     "file": "irshad-01.pdf",
+     "part": 2,
+     "bytes": 8687516,
+     "pages": 459,
+     "sha256": "0342d38791a7620ec85affc341200baca259363e07607ca8fe2d704984b7f5ee",
+     "stored": true,
+     "path": "data/books/irshad-01.pdf"
+    }
+   ],
+   "pages": 485,
+   "pagesSource": "verified",
+   "editionRole": "cited",
+   "bytesPresent": true,
+   "note": "جزآن لكتاب واحد: مقدمة ومقدمة الكتاب (26 صفحة)، ثم النص وفهرسه (459 صفحة).",
+   "origin": "preload"
+  },
+  {
+   "id": "book-الفرق-بين-الفرق",
+   "title": "الفرق بين الفرق",
+   "author": "عبد القاهر البغدادي",
+   "edition": "ت محمد محيي الدين عبد الحميد",
+   "publisher": "المكتبة العصرية، صيدا-بيروت",
+   "year": "1416/1995",
+   "parts": [
+    {
+     "file": "الفرق-بين-الفرق.pdf",
+     "bytes": 10365257,
+     "pages": 392,
+     "sha256": "854151f1c6ff99148650506c563eb95fababdfc0259674c9e4c9ee67ffbc32f9",
+     "stored": true,
+     "path": "data/books/الفرق-بين-الفرق.pdf"
+    }
+   ],
+   "pages": 392,
+   "pagesSource": "verified",
+   "editionRole": "cited",
+   "bytesPresent": true,
+   "note": "الكتاب كامل في مجلد واحد. والملف يحمل أوراقاً بيضاء في صفحات المسح 2–4.",
+   "origin": "preload"
+  }
+ ]
+}

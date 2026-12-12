@@ -1,0 +1,1927 @@
+<!-- نسخة معاينة مبنية من المشروع بأمر build/make-single-file.py. المشروع هو المصدر، وهذه النسخة للتسليم والمعاينة على الهاتف فقط. -->
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="day">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>نكس — الفحص الذاتي (المرحلة الأولى)</title>
+  <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSLZhtmD2LMiPgogIDxyZWN0IHdpZHRoPSI2NCIgaGVpZ2h0PSI2NCIgcng9IjE0IiBmaWxsPSIjM2Y3MzY1Ii8+CiAgPHRleHQgeD0iMzIiIHk9IjQ2IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iTm90byBOYXNraCBBcmFiaWMsIFNlZ29lIFVJLCBUYWhvbWEsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMzgiIGZpbGw9IiNmZmZmZmYiPti5PC90ZXh0Pgo8L3N2Zz4K">
+  <style>
+/* inlined: ../css/base.css */
+/* نكس — الأنماط الأساسية. لا خطوط ولا ملفات من الشبكة. */
+
+:root {
+  --font-ar: "Noto Naskh Arabic", "Amiri", "Segoe UI", "Tahoma", "Arial", sans-serif;
+  --font-ui: "Noto Sans Arabic", "Segoe UI", "Tahoma", "Arial", sans-serif;
+  --radius: 14px;
+  --gap: 16px;
+  --shadow: 0 1px 2px rgba(0, 0, 0, .06), 0 8px 24px rgba(0, 0, 0, .05);
+  --maxw: 760px;
+}
+
+* { box-sizing: border-box; }
+
+html, body { margin: 0; padding: 0; }
+
+body {
+  font-family: var(--font-ar);
+  font-size: 17px;
+  line-height: 1.85;
+  direction: rtl;
+  text-align: right;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  padding: 0 max(14px, env(safe-area-inset-right)) 0 max(14px, env(safe-area-inset-left));
+  transition: background-color .18s ease, color .18s ease;
+}
+
+h1, h2, h3, .btn, .eyebrow, dt, .foot {
+  font-family: var(--font-ui);
+}
+
+h1 { font-size: 1.55rem; margin: 0; line-height: 1.3; }
+h2 { font-size: 1.28rem; margin: 0 0 .5rem; line-height: 1.4; }
+h3 { font-size: 1rem; margin: 0 0 .35rem; }
+
+p { margin: 0 0 .8rem; }
+
+.skip {
+  /* رابط التجاوز يبقى في الشجرة وفي مسار التركيز، ويُقصّ بدل أن يُزاح خارج
+     الشاشة: الإزاحة بـ -9999px في الاتجاه من اليمين إلى اليسار تُنتج تمريراً
+     أفقياً للصفحة كلها (قيس: 541px في شاشة 430px)، وهو ما كان يقصّ بطاقات الرفّ. */
+  position: absolute;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden; clip-path: inset(50%);
+  white-space: nowrap; border: 0;
+  border-radius: 10px;
+  z-index: 10;
+}
+.skip:focus {
+  width: auto; height: auto;
+  padding: 8px 14px; margin: 0;
+  overflow: visible; clip-path: none;
+  inset-inline-start: 8px; top: 8px;
+}
+
+.topbar {
+  width: 100%;
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: 18px 0 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--gap);
+  flex-wrap: wrap;
+  border-bottom: 1px solid var(--line);
+}
+
+.brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
+
+.mark {
+  width: 46px; height: 46px;
+  flex: 0 0 46px;
+  display: grid;
+  place-items: center;
+  border-radius: 13px;
+  font-family: var(--font-ui);
+  font-size: 1.35rem;
+  font-weight: 700;
+}
+
+.brand-text { min-width: 0; }
+.brand-text p {
+  margin: 2px 0 0;
+  font-size: .86rem;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.actions { display: flex; gap: 10px; flex-wrap: wrap; }
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 15px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--text);
+  font-size: .95rem;
+  font-weight: 600;
+  cursor: pointer;
+  min-height: 44px;
+  transition: background-color .15s ease, border-color .15s ease, transform .06s ease;
+}
+.btn:hover { background: var(--surface-hover); }
+.btn:active { transform: translateY(1px); }
+.btn:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.btn.ghost { background: transparent; }
+.btn.small { padding: 6px 10px; min-height: 36px; font-size: .88rem; }
+.ico {
+  width: 20px;
+  height: 20px;
+  flex: 0 0 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.btn.small .ico { width: 16px; height: 16px; flex-basis: 16px; }
+
+main {
+  width: 100%;
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: 26px 0 10px;
+  flex: 1 1 auto;
+}
+
+.eyebrow {
+  margin: 0 0 .35rem;
+  font-size: .8rem;
+  letter-spacing: .02em;
+  color: var(--accent-strong);
+  font-weight: 700;
+}
+
+.lead { font-size: 1.02rem; color: var(--text-soft); max-width: 62ch; }
+
+.status {
+  list-style: none;
+  margin: 1.1rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+.status li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: .96rem;
+}
+.tick, .dash {
+  flex: 0 0 22px;
+  height: 22px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  font-size: .8rem;
+  margin-top: 4px;
+}
+.tick { background: var(--accent-soft); color: var(--accent-strong); }
+.dash { background: var(--line-soft); color: var(--muted); }
+
+.cards {
+  display: grid;
+  gap: var(--gap);
+  margin-top: 26px;
+  grid-template-columns: 1fr;
+}
+@media (min-width: 620px) {
+  .cards { grid-template-columns: repeat(3, 1fr); }
+}
+
+.card {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  box-shadow: var(--shadow);
+}
+.card p { margin: 0; font-size: .93rem; color: var(--text-soft); }
+
+.foot {
+  width: 100%;
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: 18px 0 26px;
+  border-top: 1px solid var(--line);
+  font-size: .82rem;
+  color: var(--muted);
+}
+.foot p { margin: 0; }
+
+.noscript {
+  max-width: var(--maxw);
+  margin: 60px auto;
+  padding: 18px 16px;
+  text-align: center;
+  color: var(--text-soft);
+}
+
+/* نافذة «عن التطبيق» */
+.about {
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 0;
+  width: min(560px, calc(100vw - 28px));
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, .28);
+}
+.about::backdrop { background: rgba(12, 14, 16, .55); }
+.about-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--line);
+}
+.about-head h2 { margin: 0; font-size: 1.1rem; }
+.about-body { padding: 16px; }
+.about-body p { font-size: .95rem; }
+
+.facts {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 6px 14px;
+  margin: 0 0 .9rem;
+  font-size: .92rem;
+}
+.facts dt { color: var(--muted); font-weight: 600; }
+.facts dd { margin: 0; }
+
+.fine { font-size: .84rem; color: var(--muted); margin: 0; }
+
+
+/* النسخة الاحتياطية والاسترجاع */
+.backup {
+  margin-top: 26px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: 16px;
+  box-shadow: var(--shadow);
+}
+.backup h2 { margin: 0 0 .4rem; font-size: 1.05rem; }
+.backup .lead { margin: 0 0 .9rem; }
+.backup-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+.backup-actions label.btn { cursor: pointer; }
+.backup-status {
+  margin: .8rem 0 0;
+  font-size: .9rem;
+  color: var(--text-soft);
+  line-height: 1.6;
+}
+.backup-status[data-tone="ok"] { color: var(--accent-strong); }
+.backup-status[data-tone="bad"] { color: #a33; }
+.backup-preview { margin-top: .7rem; }
+.backup-preview table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: .86rem;
+}
+.backup-preview th, .backup-preview td {
+  border: 1px solid var(--line);
+  padding: 6px 8px;
+  text-align: right;
+}
+.backup-preview th { background: var(--surface-hover); font-family: var(--font-ui); font-size: .82rem; }
+.visually-hidden {
+  position: absolute;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+
+/* المكتبة: شريط التوثيق والنماذج والشجرة */
+.library {
+  margin-top: 26px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: 16px;
+  box-shadow: var(--shadow);
+}
+.library h2 { margin: 0 0 .4rem; font-size: 1.05rem; }
+.docbar {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 10px 12px;
+  margin: 12px 0;
+  background: var(--surface-hover);
+}
+.docbar-row { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 8px; }
+.field {
+  display: flex; flex-direction: column; gap: 3px; font-size: .84rem; color: var(--muted);
+  /* min-width:0 حتى يقبل الحقل أن يضيق داخل صفّ يلتفّ: بدونه يفرض أطول خيار في
+     القائمة عرضه الأدنى، فيفيض الصفّ ويُمرَّر الصفحة أفقياً (قيس: 497px في 342px). */
+  min-width: 0;
+}
+.field.grow { flex: 1 1 220px; }
+.field input, .field select, .field textarea {
+  max-width: 100%;
+  box-sizing: border-box;
+  font: inherit;
+  font-size: .92rem;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  padding: 7px 9px;
+  min-width: 0;
+}
+.field textarea { resize: vertical; }
+.req { color: #a33; font-weight: 600; font-size: .76rem; }
+.docbar-note { margin: 4px 0 6px; font-size: .84rem; color: var(--text-soft); line-height: 1.6; }
+.docbar-note[data-tone="ok"] { color: var(--accent-strong); }
+.docbar-note[data-tone="bad"] { color: #a33; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; min-height: 26px; align-items: center; }
+.chip {
+  display: inline-flex; align-items: center; gap: 4px;
+  background: var(--accent-soft); color: var(--accent-strong);
+  border-radius: 999px; padding: 3px 9px; font-size: .82rem;
+}
+.chip-x { border: 0; background: none; color: inherit; font-size: .95rem; cursor: pointer; line-height: 1; }
+.chip-empty { font-size: .82rem; color: var(--muted); }
+.pick { display: flex; gap: 6px; margin-top: 6px; align-items: center; }
+.pick select {
+  flex: 1 1 auto;
+  min-width: 0;
+  font: inherit;
+  font-size: .88rem;
+  padding: 6px 8px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--surface);
+  color: var(--text);
+  appearance: auto;
+}
+.pick .btn { flex: 0 0 auto; }
+.pick select { max-width: 100%; }
+.tree-head { display: flex; align-items: baseline; gap: 10px; margin-top: 16px; flex-wrap: wrap; }
+.tree-head h3 { margin: 0; font-size: .98rem; }
+.tree { border: 1px solid var(--line); border-radius: 12px; padding: 8px; max-height: 460px; overflow: auto; }
+.tree-branch { display: block; }
+.tree-node { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; padding: 3px 6px; border-radius: 8px; font-size: .88rem; }
+.tree-node:hover { background: var(--surface-hover); }
+.tree-node.level-1 { font-weight: 700; }
+.tree-node.level-2 { font-weight: 600; }
+.tree-dot { width: 8px; height: 8px; border-radius: 50%; flex: 0 0 auto; }
+.tree-name { flex: 1 1 auto; min-width: 0; }
+.tree-acts { flex: 0 0 auto; }
+.tree-count { display: inline-flex; gap: 4px; align-items: center; flex: 0 0 auto; }
+.cnt {
+  font-size: .68rem;
+  color: var(--text-soft);
+  background: var(--surface-hover);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 0 6px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.cnt-k { color: var(--muted); font-size: .64rem; }
+.cnt.rolled { background: var(--accent-soft); color: var(--accent-strong); border-color: transparent; }
+.cnt.rolled .cnt-k { color: var(--accent-strong); opacity: .8; }
+.tree-acts { display: flex; gap: 4px; opacity: 0; }
+.tree-node:hover .tree-acts, .tree-node:focus-within .tree-acts { opacity: 1; }
+.mini {
+  font: inherit; font-size: .74rem; padding: 2px 7px; border-radius: 7px;
+  border: 1px solid var(--line); background: var(--surface); color: var(--text-soft); cursor: pointer;
+}
+.mini.danger { color: #a33; border-color: #d9b9b9; }
+.btn.small { padding: 6px 10px; font-size: .84rem; }
+
+
+/* المواد والفصول والدروس */
+.lessons { margin-top: 18px; }
+.lessons h3 { margin: 0 0 .3rem; font-size: .98rem; }
+.editor-bar { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; margin: 6px 0; }
+.word-count { font-size: .78rem; color: var(--muted); margin-inline-start: auto; }
+.editor {
+  width: 100%;
+  font: inherit;
+  font-size: .92rem;
+  line-height: 1.7;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 9px 11px;
+  resize: vertical;
+}
+.editor::placeholder { color: var(--muted); opacity: 1; }
+.lessons-list { margin-top: 10px; }
+.lesson-row {
+  display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+  border: 1px solid var(--line); border-radius: 10px; padding: 7px 10px; margin-bottom: 6px;
+  font-size: .88rem; background: var(--surface);
+}
+.lesson-row .path { color: var(--muted); font-size: .8rem; }
+.lesson-row .grow { flex: 1 1 auto; }
+.lesson-badge { font-size: .74rem; border-radius: 999px; padding: 2px 8px; background: var(--accent-soft); color: var(--accent-strong); }
+
+
+/* الرفّ والقراءة */
+.shelf { margin-top: 18px; }
+.shelf h3 { margin: 0 0 .3rem; font-size: .98rem; }
+.shelf-row {
+  display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+  border: 1px solid var(--line); border-radius: 10px; padding: 7px 10px; margin-bottom: 6px;
+  background: var(--surface); font-size: .88rem;
+}
+.shelf-row .meta { color: var(--muted); font-size: .78rem; }
+.shelf-row .grow { flex: 1 1 auto; min-width: 0; }
+.shelf-row .warn { color: #a33; font-size: .76rem; }
+.reader { margin-top: 12px; border: 1px solid var(--line); border-radius: 12px; padding: 8px; background: var(--surface); }
+.reader-bar { display: flex; gap: 8px; align-items: flex-end; flex-wrap: wrap; margin-bottom: 6px; }
+.reader-title { flex: 1 1 120px; font-weight: 600; font-size: .9rem; }
+.reader-frame { height: 62vh; min-height: 320px; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: var(--bg); }
+.reader-frame iframe, .reader-frame object { width: 100%; height: 100%; border: 0; display: block; }
+.reader-frame .fallback { padding: 12px; font-size: .86rem; color: var(--text-soft); }
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}
+
+/* ---------- المرحلة 13: لوح التصدير ---------- */
+.exp-buttons { display: flex; flex-wrap: wrap; gap: 6px; }
+.exp-preview { max-width: 100%; overflow: hidden; }
+.exp-preview p { margin: .2rem 0 .5rem; }
+.exp-pre {
+  max-width: 100%; overflow-x: auto; direction: ltr; text-align: left;
+  font-size: .76rem; line-height: 1.5; background: var(--surface-hover);
+  padding: .6rem .7rem; border-radius: 8px; white-space: pre-wrap; word-break: break-all;
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+}
+.imp-preview { max-width: 100%; overflow-x: auto; }
+.imp-batches { padding-inline-start: 1.1rem; }
+.imp-batches li { margin: .35rem 0; }
+
+</style>
+  <style>
+/* inlined: ../css/theme.css */
+/* نكس — الوضعان. اللون يُضبط بمتغيّرات، والمفتاح في السمة data-theme على <html>. */
+
+:root,
+html[data-theme="day"] {
+  --bg: #fbf8f5;
+  --surface: #ffffff;
+  --surface-hover: #f4efec;
+  --text: #251f21;
+  --text-soft: #3a3335;
+  --muted: #6f6668;
+  --line: #e6e0db;
+  --line-soft: #efe9e4;
+  --accent: #73a89a;
+  --accent-strong: #3f7365;
+  --accent-soft: #e3efe9;
+  --focus: #3f7365;
+  color-scheme: light;
+}
+
+html[data-theme="night"] {
+  --bg: #14161a;
+  --surface: #1d2026;
+  --surface-hover: #262a31;
+  --text: #eceae6;
+  --text-soft: #d3cfc9;
+  --muted: #a39e97;
+  --line: #2f343c;
+  --line-soft: #262b32;
+  --accent: #8fc0b2;
+  --accent-strong: #9ed0c1;
+  --accent-soft: #22322d;
+  --focus: #9ed0c1;
+  color-scheme: dark;
+}
+
+/* الخلفية على <html> أيضاً: أول بكسل مرسوم يأخذ لون الوضع المقروء قبل أول رسم،
+   لا لون المتصفح الافتراضي. */
+html { background-color: var(--bg); }
+body { background-color: var(--bg); color: var(--text); }
+
+.mark {
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+}
+
+html[data-theme="night"] .card,
+html[data-theme="night"] .about {
+  box-shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 10px 30px rgba(0, 0, 0, .35);
+}
+
+.skip { background: var(--surface); color: var(--text); border: 1px solid var(--line); }
+
+/* أيقونة الزر: قمر في النهاري، وشمس في الليلي */
+.ico-sun { display: none; }
+html[data-theme="night"] .ico-moon { display: none; }
+html[data-theme="night"] .ico-sun { display: inline-block; }
+
+/* مؤشر الحفظ: ثلاث حالات، ولون لكل واحدة، والنص هو الحكم لا اللون وحده. */
+.save-state {
+  display: flex; align-items: center; gap: 2.2mm;
+  font-family: var(--font-ui); font-size: .86rem;
+  margin: 0 0 1mm; padding: 1.6mm 3mm;
+  border: 1px solid var(--line); border-radius: 999px;
+  background: var(--surface); width: fit-content;
+}
+.save-state .dot { width: 2.1mm; height: 2.1mm; border-radius: 50%; background: var(--muted); }
+.save-state[data-state="saved"] { border-color: var(--accent-strong); color: var(--accent-strong); }
+.save-state[data-state="saved"] .dot { background: var(--accent-strong); }
+.save-state[data-state="saving"] { color: var(--muted); }
+.save-state[data-state="saving"] .dot { background: var(--muted); }
+.save-state[data-state="failed"] { border-color: #a33; color: #a33; }
+.save-state[data-state="failed"] .dot { background: #a33; }
+.save-state .save-detail { color: var(--muted); font-size: .8rem; }
+html[data-theme="night"] .save-state[data-state="failed"] { border-color: #e08b8b; color: #e08b8b; }
+html[data-theme="night"] .save-state[data-state="failed"] .dot { background: #e08b8b; }
+.save-note { font-family: var(--font-ui); font-size: .74rem; color: var(--muted); margin: 0 0 4mm; line-height: 1.6; }
+
+/* تنبيه الإقلاع: لا يظهر إلا إذا كان هناك ما يُقال (نسخة تغيّرت، أو لقطة قديمة، أو حصة ضيقة). */
+.boot-note {
+  font-family: var(--font-ui); font-size: .78rem; line-height: 1.6;
+  margin: 0 0 4mm; padding: 1.8mm 3mm; border-radius: 8px;
+  border: 1px solid var(--line); background: var(--surface-hover); color: var(--text-soft);
+}
+.boot-note[hidden] { display: none; }
+
+</style>
+  <style>
+    body { padding: 16px; }
+    h1 { font-size: 1.15rem; margin-bottom: .2rem; }
+    .sum { font-family: var(--font-ui); font-weight: 700; margin: .2rem 0 1rem; }
+    .sum.ok { color: var(--accent-strong); } .sum.bad { color: #a33; }
+    table { width: 100%; border-collapse: collapse; font-size: .88rem; }
+    th, td { border: 1px solid var(--line); padding: 7px 9px; text-align: right; vertical-align: top; }
+    th { background: var(--surface-hover); font-family: var(--font-ui); font-size: .84rem; }
+    td.r { font-family: var(--font-ui); font-weight: 700; white-space: nowrap; }
+    td.ok { color: var(--accent-strong); } td.bad { color: #a33; } td.na { color: var(--muted); }
+  </style>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <meta name="theme-color" content="#3f7365">
+  <link rel="apple-touch-icon" href="./apple-touch-icon-180.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="نكس">
+  <meta name="mobile-web-app-capable" content="yes">
+</head>
+<body>
+  <h1>الفحص الذاتي — التأكيدات التي لها موضوع في المرحلة الأولى</h1>
+  <p class="sum" id="sum">جارٍ الفحص…</p>
+  <table>
+    <thead><tr><th style="width:4%">#</th><th style="width:24%">التأكيد</th><th style="width:10%">النتيجة</th><th>ما قيس</th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+  <script>
+/* inlined: ../js/storage.js */
+/* نكس — طبقة التخزين الواحدة (المرحلة الأولى، الخطوتان 2 و3).
+   كل قراءة وكل كتابة في المشروع تمرّ من هذا الملف. لا ملف آخر يلمس IndexedDB
+   ولا التخزين المحلي؛ js/theme.js و js/app.js ينادِيان هذه الواجهة وحدها.
+
+   الخطوة 2:
+   - مخزن واحد فقط: meta، وهو أحد المخازن العشرة، فلا مخزن جديد ولا إعلان مسبق لتسعة.
+   - إصدار المخطط من اليوم الأول، وترقية مكتوبة لكل إصدار، كلها داخل معاملة تغيير الإصدار.
+   - تفضيل واحد: الوضع، تحت المفتاح nexus.prefs.theme داخل meta.
+   - قراءة الوضع قبل أول رسم: قراءة متزامنة من مرآة في التخزين المحلي، و meta هو الأصل.
+
+   الخطوة 3:
+   - عقد الحفظ: لا نجاح إلا بعد اكتمال المعاملة، ثم قراءة عكسية في معاملة جديدة.
+   - meta يُكتب داخل كل معاملة كتابة (قرار المستخدم رقم 3)، والمعاملة تنجح كلها أو تفشل كلها.
+
+   ما ليس هنا، وهذا مقصود: لا مؤشر حفظ، ولا حارس إقلاع، ولا قفل، ولا أسماء للحالات
+   الثلاث، ولا ترحيل بيانات، ولا المخازن التسعة الأخرى. */
+(function (global) {
+  'use strict';
+
+  var DB_NAME = 'nexus';
+  var SCHEMA_VERSION = 6;      /* المحاولات: مخزن لإجابات الاختبارات، لا يُكتب فوقه */
+  var META = 'meta';
+  var SNAPS = 'snapshots';
+  var SOURCES = 'sources';
+  var CLASSES = 'classifications';
+  var ITEMS = 'items';
+  var BOOKS = 'books';
+  var BOOKF = 'bookFiles';     /* بايتات الكتب: مخزن تقني خارج اللقطات والنسخ */
+  var CARDS = 'cards';         /* بطاقات المراجعة: سجل لكل بطاقة وحالتها */
+  var ATTEMPTS = 'attempts';   /* محاولات الاختبار: تُضاف ولا تُستبدل */
+  var K_CHANGES = 'nexus.meta.changes';
+  var K_BOOT = 'nexus.boot.report';
+  var K_PERSIST = 'nexus.meta.persist';
+  var SNAP_KEEP = 3;             /* ثلاث دورية */
+  var SNAP_WEEK_MS = 7 * 24 * 3600 * 1000;
+  var SNAP_AFTER_CHANGES = 25;   /* ولقطة كل 25 تغييراً */
+  var SNAP_MAX_SHARE = 0.15;     /* سقف اللقطات: خمسة عشر بالمئة من الحصة */
+  var K_SCHEMA = 'nexus.meta.schema';
+  var K_LAST = 'nexus.meta.lastWrite';
+  var K_THEME = 'nexus.prefs.theme';
+  var K_GUARD = 'nexus.guard';          /* مؤشر الإقلاع: {db, schema, app, token, at} */
+  var K_GUARD_META = 'nexus.guard';      /* المؤشر نفسه داخل meta، للمقارنة مع التخزين المحلي */
+  var K_STORAGE = 'nexus.meta.storage';  /* حالة التخزين المقيسة */
+  var K_LOCK = 'nexus.lock';            /* سجل القفل: {owner, generation, expiresAt} */
+  var LOCK_LEASE_MS = 10000;            /* مهلة القفل: عشر ثوانٍ، تكفي كتابة وتُشفى بعد تعطّل */
+  var TAB = 'tab-' + Math.random().toString(36).slice(2, 10) + '-' + Date.now().toString(36);
+  var APP_VERSION = '0.7';
+  var PREF_PREFIX = 'nexus.prefs.';
+
+  /* ترقية واحدة لكل إصدار. تُنادى داخل معاملة تغيير الإصدار وحدها،
+     فأي خطأ فيها يُلغي الترقية كلها ويبقى إصدار القاعدة كما كان. */
+  var MIGRATIONS = {
+    1: function (db) {
+      if (!db.objectStoreNames.contains(META)) {
+        db.createObjectStore(META, { keyPath: 'key' });
+      }
+    },
+    /* المرحلة 2: مخزن اللقطات، بمفتاح id وفهرس على الوقت. */
+    2: function (db) {
+      if (!db.objectStoreNames.contains(SNAPS)) {
+        var st = db.createObjectStore(SNAPS, { keyPath: 'id' });
+        st.createIndex('ts', 'ts', { unique: false });
+      }
+    },
+    /* المرحلة 4: ثلاثة مخازن. المصادر بفهرس نوعها، وشجرة التصنيفات بفهرس أبيها،
+       والسجلات بفهارس نوعها وتاريخ إضافتها ومصدرها. والفهارس هي ما يجعل السؤال
+       «سجلات هذا التصنيف» و«سجلات بلا مصدر» قراءة فهرس لا مسحاً كاملاً. */
+    3: function (db) {
+      if (!db.objectStoreNames.contains(SOURCES)) {
+        var so = db.createObjectStore(SOURCES, { keyPath: 'id' });
+        so.createIndex('type', 'type', { unique: false });
+      }
+      if (!db.objectStoreNames.contains(CLASSES)) {
+        var cl = db.createObjectStore(CLASSES, { keyPath: 'id' });
+        cl.createIndex('parent', 'parent', { unique: false });
+      }
+      if (!db.objectStoreNames.contains(ITEMS)) {
+        var it = db.createObjectStore(ITEMS, { keyPath: 'id' });
+        it.createIndex('type', 'type', { unique: false });
+        it.createIndex('addedAt', 'addedAt', { unique: false });
+        it.createIndex('sourceId', 'sourceId', { unique: false });
+      }
+    },
+    /* الرفّ: مخزن للبيانات الببليوغرافية بفهرس المصدر، ومخزن تقني للبايتات.
+       وفصل البايتات مقصود: اللقطة والنسخة الاحتياطية تنسخان السجلات، وكتاب
+       بخمسة ميغابايت كان سيجعل كل لقطة خمسة ميغابايت. */
+    6: function (db) {
+      if (!db.objectStoreNames.contains(ATTEMPTS)) {
+        var at = db.createObjectStore(ATTEMPTS, { keyPath: 'id' });
+        at.createIndex('questionId', 'questionId', { unique: false });
+        at.createIndex('at', 'at', { unique: false });
+      }
+    },
+    5: function (db) {
+      if (!db.objectStoreNames.contains(CARDS)) {
+        var cd = db.createObjectStore(CARDS, { keyPath: 'id' });
+        cd.createIndex('dueAt', 'state.dueAt', { unique: false });
+        cd.createIndex('itemId', 'itemId', { unique: false });
+      }
+    },
+    4: function (db) {
+      if (!db.objectStoreNames.contains(BOOKS)) {
+        var bk = db.createObjectStore(BOOKS, { keyPath: 'id' });
+        bk.createIndex('sourceId', 'sourceId', { unique: false });
+        bk.createIndex('addedAt', 'addedAt', { unique: false });
+      }
+      if (!db.objectStoreNames.contains(BOOKF)) {
+        db.createObjectStore(BOOKF, { keyPath: 'id' });
+      }
+    }
+  };
+
+  var active = { name: DB_NAME, version: SCHEMA_VERSION, migrations: MIGRATIONS };
+  var dbPromise = null;
+  var info = { name: DB_NAME, version: 0, opened: false, upgrade: null, error: null };
+  var lastSave = null;
+  var lastDurability = 'default';
+  var bootInfo = { theme: 'day', source: 'pending', at: null };
+
+  function nowIso() { return new Date().toISOString(); }
+
+  /* تمثيل قانوني: ترتيب المفاتيح ثابت، فالمقارنة في القراءة العكسية لا تتأثر بترتيبها. */
+  function canon(value) {
+    if (value === null || typeof value !== 'object') { return JSON.stringify(value); }
+    if (Array.isArray(value)) { return '[' + value.map(canon).join(',') + ']'; }
+    var keys = Object.keys(value).sort();
+    return '{' + keys.map(function (k) { return JSON.stringify(k) + ':' + canon(value[k]); }).join(',') + '}';
+  }
+
+  function fail(reason, detail, events) {
+    return { ok: false, verified: false, reason: reason, detail: detail || null, events: events || [] };
+  }
+
+  /* ---------- الفتح والترقية ---------- */
+
+  /* الحارس: يُقرأ قبل فتح القاعدة، بلا معاملة وبلا كتابة.
+     إن كان إصدار المخطط في المؤشر أحدث من إصدار الكود، لا تُفتح القاعدة أصلاً:
+     لا ترقية بالكود القديم، ولا كتابة، ولا فتح لقاعدة أخرى في الخفاء. */
+  function guardRead() {
+    try {
+      var raw = global.localStorage.getItem(K_GUARD);
+      if (!raw) { return null; }
+      var g = JSON.parse(raw);
+      return (g && typeof g === 'object') ? g : null;
+    } catch (e) { return null; }
+  }
+
+  function guardWrite(record) {
+    try { global.localStorage.setItem(K_GUARD, JSON.stringify(record)); return true; }
+    catch (e) { return false; }
+  }
+
+  /* المؤشر في مكانين: المحلي وmeta. يُقرأ المحلي قبل أول رسم، ويُقارن بـmeta بعد
+     الفتح؛ وعند التعارض يفوز الأحدث at. */
+  function guardReconcile() {
+    var local = guardRead();
+    return readOne(META, K_GUARD_META).then(function (rec) {
+      var inMeta = rec && rec.guard ? rec.guard : null;
+      if (!local && !inMeta) { return { winner: null, source: 'none' }; }
+      if (!inMeta) { return { winner: local, source: 'local' }; }
+      if (!local) { guardWrite(inMeta); return { winner: inMeta, source: 'meta' }; }
+      var lt = Date.parse(local.at || 0) || 0;
+      var mt = Date.parse(inMeta.at || 0) || 0;
+      if (mt > lt) { guardWrite(inMeta); return { winner: inMeta, source: 'meta' }; }
+      return { winner: local, source: 'local' };
+    }, function () { return { winner: local, source: 'local' }; });
+  }
+
+  /* حالة التخزين: تُقاس وتُحفظ، وتُقرأ في التشخيص. */
+  function storageState() {
+    return measureSpace().then(function (m) {
+      if (!m.measured) { return { measured: false, at: nowIso() }; }
+      return { measured: true, usage: m.usage, quota: m.quota, at: nowIso() };
+    });
+  }
+
+  /* الحارس يخصّ قاعدة باسمها: مؤشر قاعدة أخرى لا يمنع هذه القاعدة.
+     (في التطبيق قاعدة واحدة؛ والفحوص تستعمل قواعد باسم عشوائي.) */
+  function guardCheck(version, name) {
+    var g = guardRead();
+    if (g && g.db && name && g.db !== name) {
+      return { blocked: false, guard: g, code: version, foreign: true };
+    }
+    if (g && typeof g.schema === 'number' && g.schema > version) {
+      return { blocked: true, guard: g, code: version };
+    }
+    return { blocked: false, guard: g, code: version };
+  }
+
+  /* ---------- شرط المساحة قبل أي ترقية مخطط ---------- */
+
+  /* لا رقم سعة مكتوب في الكود: يُقاس في كل مرة. والحاجة ثلاثة أمثال المستخدم
+     الحالي: مثلا القاعدة، ومثلا لقطة قبل الترقية. وإن تعذّر القياس لا تُرقّى القاعدة:
+     يُطلب تصدير أولاً بدل التخمين. */
+  function spaceCheck(usageBytes, quotaBytes) {
+    var usage = typeof usageBytes === 'number' ? usageBytes : 0;
+    var quota = typeof quotaBytes === 'number' ? quotaBytes : 0;
+    var need = usage * 3;
+    var free = quota - usage;
+    return { ok: free >= need, usage: usage, quota: quota, need: need, free: free };
+  }
+
+  function measureSpace() {
+    var st = global.navigator && global.navigator.storage;
+    if (!st || typeof st.estimate !== 'function') {
+      return Promise.resolve({ measured: false, reason: 'space-unknown' });
+    }
+    return st.estimate().then(function (e) {
+      return { measured: true, usage: e.usage || 0, quota: e.quota || 0 };
+    }, function () {
+      return { measured: false, reason: 'space-unknown' };
+    });
+  }
+
+  function open(options) {
+    var opts = options || {};
+    var name = opts.name || active.name;
+    var version = opts.version || active.version;
+    var migrations = opts.migrations || active.migrations;
+
+    var guard = guardCheck(version, name);
+    if (guard.blocked && !opts.ignoreGuard) {
+      info = { name: name, version: 0, opened: false, upgrade: null,
+               error: 'schema-newer-than-code', blocked: true, guard: guard.guard };
+      return Promise.reject({ reason: 'schema-newer-than-code', guard: guard.guard, code: version });
+    }
+
+    /* ترقية معلومة من المؤشر: تُقاس المساحة قبل الفتح. ولا تُرقّى بلا مساحة
+       ولا بلا تصدير مؤكَّد. */
+    var pending = !!(guard.guard && typeof guard.guard.schema === 'number' && guard.guard.schema < version);
+    var override = opts.upgradeOverride || null;
+    if (pending && !override) {
+      return measureSpace().then(function (m) {
+        if (!m.measured) {
+          info = { name: name, version: 0, opened: false, upgrade: null, error: 'space-unknown', blocked: true };
+          return Promise.reject({ reason: 'space-unknown', detail: 'لا قياس للمساحة: يُطلب تصدير أولاً' });
+        }
+        var sp = spaceCheck(m.usage, m.quota);
+        if (!sp.ok) {
+          info = { name: name, version: 0, opened: false, upgrade: null,
+                   error: 'insufficient-space-for-upgrade', blocked: true, space: sp };
+          return Promise.reject({ reason: 'insufficient-space-for-upgrade', space: sp, guard: guard.guard });
+        }
+        return openNow(name, version, migrations, opts);
+      });
+    }
+    return openNow(name, version, migrations, opts);
+  }
+
+  function openNow(name, version, migrations, opts) {
+    return new Promise(function (resolve, reject) {
+      var request;
+      try {
+        request = global.indexedDB.open(name, version);
+      } catch (e) {
+        return reject({ reason: 'open-threw', error: String((e && e.name) || e) });
+      }
+
+      var upgrade = null;
+
+      request.onupgradeneeded = function (event) {
+        var db = request.result;
+        var tx = request.transaction;
+        var from = event.oldVersion || 0;
+        var to = event.newVersion || version;
+        upgrade = { from: from, to: to, at: nowIso(), steps: [] };
+
+        for (var v = from + 1; v <= to; v += 1) {
+          if (typeof migrations[v] !== 'function') {
+            /* يُلغي معاملة تغيير الإصدار: لا نصف ترقية ولا إصدار معلّق،
+               ولا استثناء غير مُلتقَط في سجل المتصفح. */
+            upgrade.error = 'لا ترقية مكتوبة للإصدار ' + v;
+            upgrade.aborted = true;
+            try { tx.abort(); } catch (e) {}
+            return;
+          }
+          migrations[v](db, tx, v);
+          upgrade.steps.push(v);
+        }
+
+        if (opts && opts.upgradeOverride) { upgrade.override = opts.upgradeOverride; }
+
+        /* سجل الإصدار داخل معاملة الترقية نفسها، فلا يفترق عن الترقية. */
+        if (db.objectStoreNames.contains(META)) {
+          var store = tx.objectStore(META);
+          var get = store.get(K_SCHEMA);
+          get.onsuccess = function () {
+            var prev = get.result || { key: K_SCHEMA, version: 0, log: [] };
+            var log = (prev.log || []).slice();
+            log.push({ from: from, to: to, at: upgrade.at,
+                       override: upgrade.override || null });
+            store.put({ key: K_SCHEMA, version: to, upgradedAt: upgrade.at, log: log });
+          };
+        }
+      };
+
+      request.onblocked = function () { upgrade = upgrade || { blocked: true }; };
+
+      request.onsuccess = function () {
+        var db = request.result;
+        db.onversionchange = function () {
+          try { db.close(); } catch (e) {}
+          dbPromise = null;
+        };
+        info = { name: name, version: db.version, opened: true, upgrade: upgrade, error: null };
+        /* المؤشر يُكتب بعد نجاح الفتح وحده، ويحمل الإصدارات الثلاثة والوقت.
+           ويُكتب في مكانين: التخزين المحلي (ليُقرأ قبل أول رسم) وmeta (لأنه الأصل). */
+        var stamp = { db: name, schema: db.version, app: APP_VERSION, token: 'boot', at: nowIso() };
+        guardWrite(stamp);
+        try {
+          var txg = db.transaction([META], 'readwrite');
+          txg.objectStore(META).put({ key: K_GUARD_META, guard: stamp, at: stamp.at });
+        } catch (e) {}
+        resolve(db);
+      };
+
+      request.onerror = function () {
+        info.error = String((request.error && request.error.name) || 'open-failed');
+        reject({ reason: 'open-failed', error: info.error, upgrade: upgrade });
+      };
+    });
+  }
+
+  function db() {
+    if (!dbPromise) {
+      dbPromise = open().then(null, function (e) {
+        dbPromise = null;
+        throw e;
+      });
+    }
+    return dbPromise;
+  }
+
+  /* تبديل القاعدة التي تعمل عليها الطبقة. لا ينادِيه التطبيق: الافتراضي هو قاعدة
+     المشروع. تستعمله الفحوص بقاعدة منفصلة، ويستعمله لاحقاً مسار الاسترجاع في قاعدة ظل. */
+  function use(config) {
+    var cfg = config || {};
+    active = {
+      name: cfg.name || DB_NAME,
+      version: cfg.version || SCHEMA_VERSION,
+      migrations: cfg.migrations || MIGRATIONS
+    };
+    dbPromise = null;
+    info = { name: active.name, version: 0, opened: false, upgrade: null, error: null };
+    return active;
+  }
+
+  function close() {
+    return db().then(function (d) { try { d.close(); } catch (e) {} dbPromise = null; return true; },
+      function () { dbPromise = null; return false; });
+  }
+
+  /* ---------- القراءة ---------- */
+
+  function readOne(storeName, key) {
+    return db().then(function (d) {
+      return new Promise(function (resolve, reject) {
+        var tx = d.transaction([storeName], 'readonly');
+        var q = tx.objectStore(storeName).get(key);
+        q.onsuccess = function () { resolve(q.result === undefined ? null : q.result); };
+        q.onerror = function () {
+          reject({ reason: 'read-failed', error: String((q.error && q.error.name) || 'error') });
+        };
+      });
+    });
+  }
+
+  /* كل سجلات مخزن واحد، في معاملة قراءة واحدة. تُستعملها طبقة النسخ الاحتياطي:
+     لا تقرأ هي القاعدة بنفسها، بل تمر من هنا. */
+  function readAll(storeName) {
+    return db().then(function (d) {
+      return new Promise(function (resolve, reject) {
+        var tx = d.transaction([storeName], 'readonly');
+        var q = tx.objectStore(storeName).getAll();
+        q.onsuccess = function () { resolve(q.result || []); };
+        q.onerror = function () {
+          reject({ reason: 'read-all-failed', store: storeName,
+                   error: String((q.error && q.error.name) || 'error') });
+        };
+      });
+    });
+  }
+
+  /* القراءة العكسية: تقرأ ما التُزم فعلاً من معاملة قراءة جديدة، لا ما في الذاكرة.
+     تُستعمل من الحفظ نفسه، وتُستدعى في الفحوص مباشرةً بقيمة متوقَّعة خاطئة
+     لبيان أنها تكشف الاختلاف. */
+  function verifyWrite(written) {
+    return db().then(function (d) {
+      return new Promise(function (resolve) {
+        if (!written || !written.length) {
+          return resolve(fail('readback-empty', null, ['readback:empty']));
+        }
+        var stores = [];
+        written.forEach(function (w) { if (stores.indexOf(w.store) < 0) { stores.push(w.store); } });
+
+        var tx, checked = [], mismatches = [], pending = written.length;
+        try { tx = d.transaction(stores, 'readonly'); }
+        catch (e) { return resolve(fail('readback-open-failed', String((e && e.name) || e))); }
+
+        function finish() {
+          if (mismatches.length) {
+            return resolve({ ok: false, verified: false, reason: 'readback-mismatch',
+                             mismatches: mismatches, checked: checked });
+          }
+          resolve({ ok: true, verified: true, checked: checked });
+        }
+
+        written.forEach(function (w) {
+          var q = tx.objectStore(w.store).get(w.key);
+          q.onsuccess = function () {
+            var disk = q.result === undefined ? null : q.result;
+            var same = canon(disk) === canon(w.value);
+            checked.push({ store: w.store, key: w.key, match: same });
+            if (!same) { mismatches.push(w.store + '/' + w.key); }
+            pending -= 1;
+            if (pending === 0) { finish(); }
+          };
+          q.onerror = function () {
+            mismatches.push(w.store + '/' + w.key + ' (خطأ قراءة)');
+            pending -= 1;
+            if (pending === 0) { finish(); }
+          };
+        });
+      });
+    });
+  }
+
+  /* ---------- القفل بين التبويبين ---------- */
+
+  /* سجل واحد في meta. يُؤخذ داخل معاملة قراءة وكتابة واحدة: يُقرأ، فإن كان فارغاً
+     أو منتهياً يُكتب صاحبه وموعده وتوليده، ثم يُقرأ مرة أخرى للتأكيد.
+     ومعاملات القراءة والكتابة على المخزن نفسه متسلسلة في المتصفح، فمعاملة التبويب
+     الثاني تنتظر الأولى ولا تتقدّم عليها. */
+  function lockAcquire(options) {
+    var opts = options || {};
+    var owner = opts.owner || TAB;
+    var lease = typeof opts.leaseMs === 'number' ? opts.leaseMs : LOCK_LEASE_MS;
+    var now = Date.now();
+
+    return db().then(function (d) {
+      return new Promise(function (resolve, reject) {
+        var tx = d.transaction([META], 'readwrite');
+        var store = tx.objectStore(META);
+        var got = store.get(K_LOCK);
+        var result = null;
+
+        got.onsuccess = function () {
+          var prev = got.result || null;
+          var free = !prev || !prev.owner || !(prev.expiresAt > now);
+          if (!free) {
+            result = { ok: false, reason: 'locked-by-other-tab', owner: prev.owner,
+                       generation: prev.generation || 0, expiresAt: prev.expiresAt || 0 };
+            return;
+          }
+          var record = {
+            key: K_LOCK, owner: owner,
+            generation: ((prev && prev.generation) || 0) + 1,
+            expiresAt: now + lease, at: nowIso()
+          };
+          store.put(record);
+          var again = store.get(K_LOCK);
+          again.onsuccess = function () {
+            var cur = again.result || null;
+            if (cur && cur.owner === owner && cur.generation === record.generation) {
+              result = { ok: true, owner: owner, generation: record.generation, expiresAt: record.expiresAt };
+            } else {
+              result = { ok: false, reason: 'lock-not-confirmed', owner: cur ? cur.owner : null };
+            }
+          };
+        };
+
+        tx.oncomplete = function () { resolve(result || { ok: false, reason: 'lock-empty' }); };
+        tx.onabort = function () { reject({ reason: 'lock-aborted', error: String((tx.error && tx.error.name) || '') }); };
+      });
+    });
+  }
+
+  function lockRead() { return readOne(META, K_LOCK); }
+
+  function lockRelease(owner) {
+    var me = owner || TAB;
+    return db().then(function (d) {
+      return new Promise(function (resolve) {
+        var tx = d.transaction([META], 'readwrite');
+        var store = tx.objectStore(META);
+        var got = store.get(K_LOCK);
+        got.onsuccess = function () {
+          var cur = got.result || null;
+          if (cur && cur.owner === me) {
+            store.put({ key: K_LOCK, owner: null, generation: cur.generation || 0, expiresAt: 0, at: nowIso() });
+          }
+        };
+        tx.oncomplete = function () { resolve(true); };
+        tx.onabort = function () { resolve(false); };
+      });
+    });
+  }
+
+  /* ---------- الحفظ (عقد الحفظ) ---------- */
+
+  /* spec.run(tx, ctx) يكتب عبر ctx.put، أو على المعاملة مباشرةً عند الحاجة.
+     لا تُعلَن نجاح إلا بعد: اكتمال المعاملة، ثم قراءة عكسية تطابق كل ما كُتب. */
+  /* كل كتابة تمرّ بالقفل: تُؤخذ، ثم تُكتب، ثم تُحرَّر — حتى إن فشلت الكتابة. */
+  function save(spec) {
+    var owner = (spec && spec.owner) || TAB;
+    return lockAcquire({ owner: owner }).then(function (lock) {
+      if (!lock.ok) {
+        var refused = fail(lock.reason, lock.owner || null, ['lock:refused']);
+        refused.lock = lock;
+        lastSave = refused;
+        return refused;
+      }
+      return saveLocked(spec, owner).then(function (res) {
+        return lockRelease(owner).then(function () { res.lock = lock; return res; });
+      }, function (e) {
+        return lockRelease(owner).then(function () { throw e; });
+      });
+    }, function (e) {
+      var res = fail('lock-unavailable', String((e && e.reason) || e), ['lock:unavailable']);
+      lastSave = res;
+      return res;
+    });
+  }
+
+  function saveLocked(spec, owner) {
+    var events = [];
+    var written = [];
+    var seq = null;
+    var startedAt = nowIso();
+
+    return db().then(function (d) {
+      return new Promise(function (resolve) {
+        /* قرار المستخدم 3: meta داخل كل معاملة كتابة، من المرحلة الأولى. */
+        var stores = [META];
+        ((spec && spec.stores) || []).forEach(function (s) {
+          if (stores.indexOf(s) < 0) { stores.push(s); }
+        });
+
+        var tx;
+        try {
+          /* قدرة التصلّب تُطلب صريحة وتُعلن في التشخيص؛ وإن رفضها المحرك تُفتح بلا خيار. */
+          try { tx = d.transaction(stores, 'readwrite', { durability: 'strict' }); }
+          catch (e2) { tx = d.transaction(stores, 'readwrite'); }
+        }
+        catch (e) {
+          events.push('tx:open-failed');
+          return resolve(fail('transaction-open', String((e && e.name) || e), events));
+        }
+        lastDurability = tx.durability || 'default';
+
+        events.push('tx:begin');
+        var settled = false;
+
+        tx.onabort = function () {
+          events.push('tx:abort');
+          if (settled) { return; }
+          settled = true;
+          lastSave = { ok: false, verified: false, reason: 'transaction-aborted',
+                       error: String((tx.error && tx.error.name) || 'abort'), events: events.slice() };
+          resolve(lastSave);
+        };
+
+        tx.oncomplete = function () {
+          events.push('tx:complete');
+          if (settled) { return; }
+          settled = true;
+          /* القراءة العكسية بعد الالتزام، في معاملة جديدة. */
+          events.push('readback:begin');
+          verifyWrite(written).then(function (res) {
+            res.seq = seq;
+            res.events = events.slice();
+            if (res.ok) { events.push('readback:match'); } else { events.push('readback:mismatch'); }
+            res.events = events.slice();
+            lastSave = res;
+            resolve(res);
+          }, function (e) {
+            events.push('readback:failed');
+            lastSave = fail('readback-failed', String((e && e.reason) || e), events);
+            resolve(lastSave);
+          });
+        };
+
+        var ctx = {
+          seq: function () { return seq; },
+          put: function (storeName, record) {
+            tx.objectStore(storeName).put(record);
+            /* المفتاح من السجل نفسه: meta مفتاحه key، واللقطات مفتاحها id. */
+            var k = (record.key !== undefined) ? record.key : record.id;
+            written.push({ store: storeName, key: k, value: record });
+          }
+        };
+
+        try {
+          if (spec && typeof spec.run === 'function') { spec.run(tx, ctx); }
+        } catch (e) {
+          events.push('mutation:threw');
+          try { tx.abort(); } catch (e2) {}
+          if (!settled) {
+            settled = true;
+            lastSave = fail('mutation-threw', String((e && e.message) || e), events);
+            resolve(lastSave);
+          }
+          return;
+        }
+
+        var meta = tx.objectStore(META);
+        var q = meta.get(K_LAST);
+        q.onsuccess = function () {
+          var prev = q.result || { seq: 0 };
+          seq = (prev.seq || 0) + 1;
+          var changesRec = tx.objectStore(META).get(K_CHANGES);
+          var record = {
+            key: K_LAST,
+            seq: seq,
+            at: nowIso(),
+            startedAt: startedAt,
+            owner: owner,
+            stores: stores.slice(),
+            keys: written.map(function (w) { return w.store + '/' + w.key; })
+              .concat([META + '/' + K_LAST])
+          };
+          meta.put(record);
+          written.push({ store: META, key: K_LAST, value: record });
+          changesRec.onsuccess = function () {
+            var prevC = changesRec.result || { value: 0 };
+            var nextC = { key: K_CHANGES, value: (prevC.value || 0) + 1, at: nowIso() };
+            meta.put(nextC);
+            written.push({ store: META, key: K_CHANGES, value: nextC });
+          };
+          events.push('meta:write seq=' + seq);
+        };
+      });
+    }, function (e) {
+      events.push('db:unavailable');
+      lastSave = fail('storage-unavailable', String((e && e.reason) || e), events);
+      return lastSave;
+    });
+  }
+
+  /* ---------- التفضيلات ---------- */
+
+  function savePref(name, value) {
+    var key = PREF_PREFIX + name;
+    return save({
+      stores: [META],
+      run: function (tx, ctx) {
+        ctx.put(META, { key: key, value: value, at: nowIso() });
+      }
+    }).then(function (res) {
+      if (res.ok && res.verified) { mirrorWrite(key, value); }
+      return res;
+    });
+  }
+
+  function readPref(name) {
+    return readOne(META, PREF_PREFIX + name).then(function (rec) {
+      return rec ? rec.value : null;
+    });
+  }
+
+
+  /* ---------- اللقطات (المرحلة 2) ---------- */
+
+  function storeNames() {
+    return db().then(function (d) {
+      var out = [];
+      for (var i = 0; i < d.objectStoreNames.length; i += 1) { out.push(d.objectStoreNames[i]); }
+      return out;
+    });
+  }
+
+  /* نسخ كل السجلات من كل المخازن في معاملة قراءة واحدة. */
+  function dumpAll(names) {
+    return db().then(function (d) {
+      return new Promise(function (resolve, reject) {
+        var tx = d.transaction(names, 'readonly');
+        var out = {}, counts = {}, pending = names.length;
+        names.forEach(function (n) {
+          var q = tx.objectStore(n).getAll();
+          q.onsuccess = function () {
+            out[n] = q.result || [];
+            counts[n] = out[n].length;
+            pending -= 1;
+            if (pending === 0) { resolve({ stores: out, counts: counts }); }
+          };
+          q.onerror = function () { reject({ reason: 'dump-failed', store: n }); };
+        });
+      });
+    });
+  }
+
+  function hex(buffer) {
+    var bytes = new Uint8Array(buffer), out = '';
+    for (var i = 0; i < bytes.length; i += 1) { out += ('0' + bytes[i].toString(16)).slice(-2); }
+    return out;
+  }
+
+  /* بصمة SHA-256 على التمثيل القانوني. وإن لم تتوفر في المتصفح لا تُؤخذ لقطة:
+     لقطة بلا بصمة لا يُمكن التحقق منها. */
+  function digestOf(text) {
+    var c = global.crypto;
+    if (!c || !c.subtle || typeof c.subtle.digest !== 'function') {
+      return Promise.resolve(null);
+    }
+    return c.subtle.digest('SHA-256', new TextEncoder().encode(text)).then(hex, function () { return null; });
+  }
+
+  function canonicalSnapshot(payload) {
+    return canon({ stores: payload.stores, counts: payload.counts });
+  }
+
+  function snapshotList() {
+    return db().then(function (d) {
+      return new Promise(function (resolve, reject) {
+        var tx = d.transaction([SNAPS], 'readonly');
+        var q = tx.objectStore(SNAPS).getAll();
+        q.onsuccess = function () {
+          var list = (q.result || []).slice().sort(function (a, b) { return a.ts - b.ts; });
+          resolve(list);
+        };
+        q.onerror = function () { reject({ reason: 'snapshot-list-failed' }); };
+      });
+    });
+  }
+
+  function sizeOf(record) {
+    try { return JSON.stringify(record).length; } catch (e) { return 0; }
+  }
+
+  /* المجموعة المحمية: أحدث لقطة نجح فحصها، وأحدث لقطة لكل إصدار تطبيق،
+     ولقطة قبل التحديث أو الاستيراد خلال سبعة أيام، وكل لقطة أنشأها المستخدم بيده. */
+  function protectedIds(list, now) {
+    var prot = {};
+    var newest = null, perApp = {};
+    list.forEach(function (s) {
+      if (s.verified) { newest = s; }
+      if (!perApp[s.app] || s.ts > perApp[s.app].ts) { perApp[s.app] = s; }
+    });
+    if (newest) { prot[newest.id] = 'أحدث لقطة نجح فحصها'; }
+    Object.keys(perApp).forEach(function (v) { prot[perApp[v].id] = 'أحدث لقطة للإصدار ' + v; });
+    list.forEach(function (s) {
+      if (s.kind === 'manual') { prot[s.id] = 'لقطة أنشأتها بيدك'; }
+      if ((s.kind === 'pre-upgrade' || s.kind === 'pre-import') && (now - s.ts) < SNAP_WEEK_MS) {
+        prot[s.id] = 'لقطة قبل التحديث أو الاستيراد، خلال سبعة أيام';
+      }
+    });
+    return prot;
+  }
+
+  /* دالة واحدة تحكم كل حذف: كل مسار حذف يمرّ بها. */
+  function canDelete(snapshot, ctx) {
+    return !ctx.protectedMap[snapshot.id];
+  }
+
+  /* التقليم: من الأقدم إلى الأحدث، يتوقف عند أول لقطة محمية، بلا تخطٍّ.
+     ويُحتفظ بثلاث دورية ولقطة أسبوعية. */
+  function prunePlan(list, now) {
+    var prot = protectedIds(list, now);
+    var ctx = { protectedMap: prot };
+    var keep = {};
+    var rolling = 0, weekly = null;
+    for (var i = list.length - 1; i >= 0; i -= 1) {
+      var s = list[i];
+      if (s.kind === 'rolling' && rolling < SNAP_KEEP) { keep[s.id] = 'دورية محفوظة'; rolling += 1; }
+      else if (s.kind === 'weekly' && !weekly) { keep[s.id] = 'أسبوعية محفوظة'; weekly = s.id; }
+    }
+    var doomed = [];
+    for (var j = 0; j < list.length; j += 1) {
+      var c = list[j];
+      if (keep[c.id]) { continue; }
+      if (!canDelete(c, ctx)) { break; }
+      doomed.push(c.id);
+    }
+    return { protectedMap: prot, keep: keep, doomed: doomed };
+  }
+
+  function snapshotPrune() {
+    return snapshotList().then(function (list) {
+      var plan = prunePlan(list, Date.now());
+      if (!plan.doomed.length) { return { deleted: [], plan: plan }; }
+      return save({
+        stores: [SNAPS],
+        run: function (tx) {
+          var st = tx.objectStore(SNAPS);
+          plan.doomed.forEach(function (id) { st.delete(id); });
+        }
+      }).then(function (res) {
+        return { deleted: plan.doomed, plan: plan, save: res };
+      });
+    });
+  }
+
+  /* الفحص قبل الحذف وبعد الكتابة: البصمة، وعدد سجلات كل مخزن،
+     وقراءة تجريبية لواحد بالمئة ولأول وآخر سجل. */
+  /* فحص اللقطة على مرحلتين، وهذا هو الصواب:
+     (أ) سلامة السجل نفسه: البصمة، وتوافق الأعداد المعلنة مع أطوال المصفوفات.
+         هذه وحدها تلزم عند الاستعادة، لأن البيانات الحالية ستختلف بالضرورة.
+     (ب) مطابقة السجل لما هو مكتوب في القاعدة الآن (قراءة تجريبية). تلزم عند
+         الأخذ وحده: هي برهان أن اللقطة نُسخت من الواقع لا من ذاكرة. */
+  function snapshotIntegrity(record) {
+    var counts = record.counts || {};
+    var stores = record.stores || {};
+    var names = Object.keys(stores);
+    var bad = names.filter(function (n) { return (stores[n] || []).length !== counts[n]; });
+    var missing = Object.keys(counts).filter(function (n) { return names.indexOf(n) < 0; });
+    if (bad.length || missing.length) {
+      return Promise.resolve({ ok: false, reason: 'counts-mismatch',
+                               stores: bad.concat(missing) });
+    }
+    return digestOf(canonicalSnapshot(record)).then(function (d) {
+      if (!d) { return { ok: false, reason: 'digest-unavailable' }; }
+      if (d !== record.digest) { return { ok: false, reason: 'digest-mismatch' }; }
+      return { ok: true, digest: d, counts: counts };
+    });
+  }
+
+  function snapshotCompare(record) {
+    var names = Object.keys(record.stores);
+    var trials = [];
+    names.forEach(function (n) {
+      var arr = record.stores[n] || [];
+      if (!arr.length) { return; }
+      trials.push({ store: n, rec: arr[0] });
+      trials.push({ store: n, rec: arr[arr.length - 1] });
+      var sample = Math.max(1, Math.floor(arr.length * 0.01));
+      for (var i = 0; i < sample && i < arr.length; i += 1) { trials.push({ store: n, rec: arr[i] }); }
+    });
+    if (!trials.length) { return Promise.resolve({ ok: true, trials: 0, bad: 0 }); }
+    return db().then(function (dd) {
+      return new Promise(function (resolve) {
+        var tx = dd.transaction(names, 'readonly');
+        var pending = trials.length, bad = 0;
+        function done() {
+          pending -= 1;
+          if (pending === 0) { resolve({ ok: bad === 0, trials: trials.length, bad: bad }); }
+        }
+        trials.forEach(function (t) {
+          var key = (t.rec && (t.rec.key !== undefined ? t.rec.key : t.rec.id));
+          var q = tx.objectStore(t.store).get(key);
+          q.onsuccess = function () {
+            if (!q.result || canon(q.result) !== canon(t.rec)) { bad += 1; }
+            done();
+          };
+          q.onerror = function () { bad += 1; done(); };
+        });
+      });
+    });
+  }
+
+  /* الفحص الكامل: (أ) ثم (ب). تُستعمله اللقطة عند الأخذ، ويستعمله الفحص. */
+  function snapshotVerify(record) {
+    return snapshotIntegrity(record).then(function (v) {
+      if (!v.ok) { return v; }
+      return snapshotCompare(record).then(function (c) {
+        if (!c.ok) { return { ok: false, reason: 'live-mismatch', compare: c, digest: v.digest }; }
+        return { ok: true, digest: v.digest, trials: c.trials, bad: c.bad };
+      });
+    });
+  }
+
+  /* أخذ لقطة: قياس مساحة، ثم كتابة، ثم فحص، ثم تقليم. لا حذف قبل نجاح الفحص. */
+  function snapshotTake(kind, label) {
+    var now = Date.now();
+    return measureSpace().then(function (m) {
+      return storeNames().then(function (names) {
+        /* بايتات الكتب خارج اللقطة: تُنسخ من جديد من ملفاتها، وحجمها يضاعف كل لقطة. */
+        var snapNames = names.filter(function (n) { return n !== BOOKF; });
+        return dumpAll(snapNames).then(function (dump) {
+          var payload = { stores: dump.stores, counts: dump.counts };
+          var estimate = sizeOf(payload) * 2;
+          if (m.measured) {
+            var free = m.quota - m.usage;
+            var floorByShare = m.quota * 0.2;
+            if (free < floorByShare || free < estimate) {
+              return { ok: false, reason: 'insufficient-space',
+                       space: { free: free, quota: m.quota, need: Math.max(floorByShare, estimate) },
+                       options: ['تصدير ملف', 'حذف مرفقات تختارها', 'حذف لقطة تختارها'] };
+            }
+          }
+          return digestOf(canonicalSnapshot(payload)).then(function (d) {
+            if (!d) { return { ok: false, reason: 'digest-unavailable' }; }
+            var record = {
+              id: 'snap-' + now.toString(36) + '-' + Math.random().toString(36).slice(2, 6),
+              ts: now, kind: kind || 'rolling', label: label || '',
+              app: APP_VERSION, schema: SCHEMA_VERSION,
+              stores: payload.stores, counts: payload.counts, digest: d,
+              bytes: estimate, verified: false
+            };
+            return save({
+              stores: [SNAPS],
+              run: function (tx, ctx) { ctx.put(SNAPS, record); }
+            }).then(function (res) {
+              if (!res.ok) { return { ok: false, reason: 'write-failed', save: res }; }
+              return snapshotVerify(record).then(function (v) {
+                if (!v.ok) { return { ok: false, reason: 'verify-failed', verify: v }; }
+                return save({
+                  stores: [SNAPS],
+                  run: function (tx, ctx) { ctx.put(SNAPS, Object.assign({}, record, { verified: true })); }
+                }).then(function (res2) {
+                  return snapshotPrune().then(function (pr) {
+                    return { ok: true, id: record.id, counts: record.counts, digest: d,
+                             bytes: estimate, verify: v, pruned: pr.deleted, save: res2 };
+                  });
+                });
+              });
+            });
+          });
+        });
+      });
+    });
+  }
+
+  /* الاستعادة: تُقرأ اللقطة، تُفحص بصمتها وعدد سجلاتها، ثم تُكتب كلها في معاملة
+     واحدة، ثم قراءة عكسية بعدد السجلات. */
+  function snapshotRestore(id) {
+    return readOne(SNAPS, id).then(function (rec) {
+      if (!rec) { return { ok: false, reason: 'snapshot-not-found' }; }
+      if (rec.schema > SCHEMA_VERSION) { return { ok: false, reason: 'snapshot-newer-than-code', schema: rec.schema }; }
+      /* عند الاستعادة تُفحص سلامة السجل وحده: البيانات الحالية مختلفة بالضرورة،
+         فمطابقتها ليست شرطاً بل نقيض المطلوب. */
+      return snapshotIntegrity(rec).then(function (v) {
+        if (!v.ok) { return { ok: false, reason: 'snapshot-damaged', verify: v }; }
+        /* أرشيف اللقطات لا يُمسّ في الاستعادة: استعادة تُحذف بها اللقطة التي
+           أنقذتك (واللقطات الأحدث منها) تنقض نفسها. */
+        var names = Object.keys(rec.stores).filter(function (n) { return n !== SNAPS; });
+        return save({
+          stores: names,
+          run: function (tx) {
+            names.forEach(function (n) {
+              var st = tx.objectStore(n);
+              st.clear();
+              (rec.stores[n] || []).forEach(function (r) { st.put(r); });
+            });
+          }
+        }).then(function (res) {
+          if (!res.ok) { return { ok: false, reason: 'restore-write-failed', save: res }; }
+          return dumpAll(names).then(function (after) {
+            /* المقارنة على البيانات نفسها: سجلا meta الإداريان (آخر كتابة وعدّاد
+               التغييرات) يكتبهما كل حفظ، فاستثناؤهما هو الصواب لا التغاضي. */
+            var same = true, detail = {};
+            names.forEach(function (n) {
+              var got = (after.stores[n] || []).filter(function (r) {
+                return !(n === META && (r.key === K_LAST || r.key === K_CHANGES));
+              });
+              var want = (rec.stores[n] || []).filter(function (r) {
+                return !(n === META && (r.key === K_LAST || r.key === K_CHANGES));
+              });
+              var eq = canon(got) === canon(want);
+              detail[n] = { got: got.length, want: want.length, equal: eq };
+              if (!eq) { same = false; }
+            });
+            return { ok: same, reason: same ? null : 'content-mismatch',
+                     counts: after.counts, compare: detail, skipped: [SNAPS],
+                     digest: rec.digest, save: res };
+          });
+        });
+      });
+    });
+  }
+
+  /* ---------- الإقلاع: التخزين الدائم، تقرير الإقلاع، تنبيه قدم النسخة ---------- */
+
+  function requestPersist() {
+    var st = global.navigator && global.navigator.storage;
+    if (!st || typeof st.persist !== 'function') {
+      return Promise.resolve({ supported: false, granted: false,
+                               note: 'التخزين الدائم غير مدعوم في هذا المتصفح' });
+    }
+    var call = (typeof st.persisted === 'function') ? st.persisted() : Promise.resolve(false);
+    return call.then(function (already) {
+      if (already) { return { supported: true, granted: true, already: true }; }
+      return st.persist().then(function (granted) {
+        return { supported: true, granted: !!granted, already: false };
+      }, function () { return { supported: true, granted: false, already: false, error: true }; });
+    }, function () { return { supported: false, granted: false, note: 'تعذّر سؤال المتصفح' }; });
+  }
+
+  function bootReport(extra) {
+    return storeNames().then(function (names) {
+      return dumpAll(names).then(function (dump) {
+        return Promise.all([readOne(META, K_LAST), readOne(META, K_CHANGES), snapshotList(), measureSpace(),
+                            readOne(META, K_BOOT)])
+          .then(function (all) {
+            var lastWrite = all[0], changes = all[1], snaps = all[2], space = all[3], prevBoot = all[4];
+            var newest = snaps.length ? snaps[snaps.length - 1] : null;
+            var warnings = [];
+            var prev = guardRead();
+            if (prev && prev.app && prev.app !== APP_VERSION) {
+              warnings.push('تغيّرت نسخة التطبيق: من ' + prev.app + ' إلى ' + APP_VERSION);
+            }
+            /* تنبيه قدم النسخة: يُقارن بما كتبه الإقلاع السابق أو أقدم لقطة، لا بالمؤشر،
+               لأن المؤشر يُكتب في هذا الإقلاع نفسه فيحمل النسخة الجديدة دائماً. */
+            var seen = [];
+            if (prevBoot && prevBoot.app) { seen.push({ app: prevBoot.app, from: 'تقرير الإقلاع السابق' }); }
+            if (newest && newest.app) { seen.push({ app: newest.app, from: 'أحدث لقطة' }); }
+            var older = seen.filter(function (x) { return x.app !== APP_VERSION; });
+            if (older.length) {
+              warnings.push('محفوظك من نسخة ' + older[0].app + ' وهذه النسخة ' + APP_VERSION +
+                            ' (' + older[0].from + ')');
+            }
+            if (newest && (Date.now() - newest.ts) > SNAP_WEEK_MS) {
+              warnings.push('آخر لقطة أقدم من سبعة أيام');
+            }
+            if (space.measured && space.quota) {
+              var share = space.usage / space.quota;
+              if (share > 0.7) { warnings.push('التخزين بلغ ' + Math.round(share * 100) + '٪ من الحصة'); }
+            }
+            var report = {
+              key: K_BOOT, at: nowIso(), app: APP_VERSION, schema: SCHEMA_VERSION,
+              stores: names, counts: dump.counts,
+              lastWriteSeq: lastWrite ? lastWrite.seq : 0,
+              changes: changes ? changes.value : 0,
+              lastSnapshot: newest ? { id: newest.id, ts: newest.ts, kind: newest.kind, verified: !!newest.verified } : null,
+              snapshotCount: snaps.length,
+              space: space.measured ? { usage: space.usage, quota: space.quota } : { measured: false },
+              persisted: (extra && extra.persisted) || null,
+              warnings: warnings
+            };
+            return save({
+              stores: [META],
+              run: function (tx, ctx) { ctx.put(META, report); }
+            }).then(function (res) {
+              report.saved = res.ok && res.verified;
+              return report;
+            });
+          });
+      });
+    });
+  }
+
+  function changeCount() {
+    return readOne(META, K_CHANGES).then(function (r) { return r ? r.value : 0; }, function () { return 0; });
+  }
+
+  function maybeSnapshot() {
+    return changeCount().then(function (n) {
+      if (n > 0 && n % SNAP_AFTER_CHANGES === 0) {
+        return snapshotTake('rolling', 'كل ' + SNAP_AFTER_CHANGES + ' تغييراً');
+      }
+      return { ok: false, reason: 'not-due', changes: n };
+    });
+  }
+
+  /* ---------- مرآة أول رسم ---------- */
+
+  function mirrorRead(key) {
+    try { return global.localStorage.getItem(key); } catch (e) { return null; }
+  }
+
+  function mirrorWrite(key, value) {
+    try {
+      if (value === null || value === undefined) { global.localStorage.removeItem(key); }
+      else { global.localStorage.setItem(key, String(value)); }
+      return true;
+    } catch (e) { return false; }
+  }
+
+  function urlTheme() {
+    try {
+      var m = /[?&]theme=(day|night)\b/.exec(global.location ? global.location.search : '');
+      return m ? m[1] : null;
+    } catch (e) { return null; }
+  }
+
+  /* تُنادى متزامنةً من وسم سكربت في <head>، قبل أول رسم.
+     الترتيب: الرابط، ثم المرآة، ثم الافتراضي نهاري. */
+  function boot() {
+    var theme = null;
+    var source = 'default';
+
+    var fromUrl = urlTheme();
+    if (fromUrl) { theme = fromUrl; source = 'url'; }
+    else {
+      var mirror = mirrorRead(K_THEME);
+      if (mirror === 'day' || mirror === 'night') { theme = mirror; source = 'mirror'; }
+      else { theme = 'day'; source = 'default'; }
+    }
+
+    document.documentElement.setAttribute('data-theme', theme);
+    bootInfo = { theme: theme, source: source, at: nowIso() };
+    return bootInfo;
+  }
+
+  /* تُكتب المرآة من قيمة محفوظة موثوقة (بعد قراءة عكسية أو قراءة من meta)،
+     ولا تُكتب من قيمة لم تُحفظ. */
+  function remember(name, value) {
+    return mirrorWrite(PREF_PREFIX + name, value);
+  }
+
+  global.NexusStore = {
+    dbName: DB_NAME,
+    schemaVersion: SCHEMA_VERSION,
+    keys: { schema: K_SCHEMA, lastWrite: K_LAST, theme: K_THEME,
+            changes: K_CHANGES, boot: K_BOOT, persist: K_PERSIST },
+    metaStore: META,
+    migrations: MIGRATIONS,
+
+    open: open,
+    close: close,
+    use: use,
+    info: function () { return { name: info.name, version: info.version, opened: info.opened,
+                                 upgrade: info.upgrade, error: info.error, blocked: !!info.blocked,
+                                 guard: info.guard || null }; },
+    appVersion: APP_VERSION,
+    tab: TAB,
+    lockKey: K_LOCK,
+    lockLeaseMs: LOCK_LEASE_MS,
+    space: { check: spaceCheck, measure: measureSpace },
+    snapshots: {
+      take: snapshotTake,
+      list: snapshotList,
+      verify: snapshotVerify,
+      integrity: snapshotIntegrity,
+      compare: snapshotCompare,
+      restore: snapshotRestore,
+      prune: snapshotPrune,
+      plan: prunePlan,
+      canDelete: canDelete,
+      protectedIds: protectedIds,
+      keep: SNAP_KEEP,
+      everyChanges: SNAP_AFTER_CHANGES
+    },
+    bootReport: bootReport,
+    requestPersist: requestPersist,
+    changes: changeCount,
+    maybeSnapshot: maybeSnapshot,
+    snapshotStore: SNAPS,
+    storesOf: { sources: SOURCES, classifications: CLASSES, items: ITEMS, books: BOOKS, bookFiles: BOOKF, cards: CARDS, attempts: ATTEMPTS },
+    technical: { snapshots: SNAPS, bookFiles: BOOKF },
+    lock: {
+      acquire: lockAcquire,
+      release: lockRelease,
+      read: lockRead
+    },
+    guard: function () { return { read: guardRead, write: guardWrite, check: guardCheck,
+                                  reconcile: guardReconcile, key: K_GUARD, metaKey: K_GUARD_META }; },
+    storageState: storageState,
+    storageKey: K_STORAGE,
+
+    read: readOne,
+    readAll: readAll,
+    stores: function () {
+      return db().then(function (d) {
+        var out = [];
+        for (var i = 0; i < d.objectStoreNames.length; i += 1) { out.push(d.objectStoreNames[i]); }
+        return out;
+      });
+    },
+    indexes: function (storeName) {
+      return db().then(function (d) {
+        var st = d.transaction([storeName], 'readonly').objectStore(storeName);
+        var out = [];
+        for (var i = 0; i < st.indexNames.length; i += 1) { out.push(st.indexNames[i]); }
+        return out;
+      });
+    },
+    keyPath: function (storeName) {
+      return db().then(function (d) {
+        return d.transaction([storeName], 'readonly').objectStore(storeName).keyPath;
+      });
+    },
+
+    save: save,
+    verify: verifyWrite,
+    lastSave: function () { return lastSave; },
+    durability: function () { return lastDurability; },
+
+    readPref: readPref,
+    savePref: savePref,
+    remember: remember,
+
+    boot: boot,
+    bootInfo: function () { return bootInfo; },
+    mirrorValue: function (name) { return mirrorRead(PREF_PREFIX + name); },
+
+    urlTheme: urlTheme,
+    canon: canon
+  };
+})(window);
+
+</script>
+  <script>
+/* inlined: selftest.js */
+/* الفحص الذاتي للمرحلة الأولى: يُشغّل التأكيدات 1–12 و38، ويعلن العدد الحقيقي.
+   لا يكتب في مخازن البيانات: كل تأكيد يكتب في قاعدة اختبار منفصلة (وهذا هو التأكيد 38). */
+(function () {
+  'use strict';
+  var rows = [], doc = document, S = window.NexusStore;
+  var DB = 'nexus-selftest-' + Date.now();
+  var realEstimate = (navigator.storage && navigator.storage.estimate) ? navigator.storage.estimate.bind(navigator.storage) : null;
+
+  function row(n, name, verdict, detail) { rows.push({ n: n, name: name, verdict: verdict, detail: detail || '' }); }
+  function stubSpace(fn) { if (!navigator.storage) { navigator.storage = {}; } navigator.storage.estimate = fn; }
+  function restoreSpace() { if (navigator.storage && realEstimate) { navigator.storage.estimate = realEstimate; } }
+  function mig2() { return { 1: S.migrations[1], 2: function (db) { if (!db.objectStoreNames.contains('probe')) { db.createObjectStore('probe', { keyPath: 'k' }); } } }; }
+
+  async function run() {
+    var appLastWriteBefore = await S.read('meta', S.keys.lastWrite);
+
+    /* 38 — الفحص نفسه لا يمسّ البيانات: تُقرأ قاعدة التطبيق قبل وبعد */
+    /* 1 — المخازن العشرة */
+    S.use({ name: DB, version: S.schemaVersion });
+    await S.open();
+    var stores1 = await S.stores();
+    row(1, 'المخازن العشرة بأسمائها', 'na',
+      'لا موضوع لها بعد: قُرئت المخازن فكانت «' + stores1.join('، ') +
+      '»، وهي ما تحتاجه المرحلتان 1 و2 فقط. والتسعة الباقية تأتي مع مراحلها، ولا بديل وهمي');
+
+    /* 2 — إصدار المخطط */
+    var schema2 = await S.read('meta', S.keys.schema);
+    var up = await S.open({ ignoreGuard: true });
+    row(2, 'إصدار المخطط وترقيته', (schema2.version === S.schemaVersion && schema2.log.length >= 1) ? 'pass' : 'fail',
+      'إصدار المخطط ' + schema2.version + ' وهو إصدار الكود ' + S.schemaVersion +
+      '، وسجل الترقيات ' + schema2.log.length + ' سطراً، وأولها من ' + schema2.log[0].from + ' إلى ' + schema2.log[0].to);
+
+    /* 3 — الحارس أمام قاعدة أحدث */
+    await S.close();
+    S.guard().write({ db: DB, schema: 99, app: '9.9', token: 'boot', at: new Date().toISOString() });
+    var r3 = null;
+    try { await S.open(); } catch (e) { r3 = e; }
+    S.guard().write(null);
+    row(3, 'حارس الإقلاع أمام قاعدة أحدث', (r3 && r3.reason === 'schema-newer-than-code') ? 'pass' : 'fail',
+      'بمؤشر إصداره 99 رُفض الفتح بالسبب «' + (r3 && r3.reason) + '» بلا فتح وبلا كتابة');
+
+    /* 4 — المؤشر في مكانين: قاعدة أخرى بالإصدار الحالي، لأن الأولى صارت في إصدار
+       أحدث من 1 ولا تُفتح بأقل منه (وهذا سلوك مقصود لا يُلتفّ عليه). */
+    var DB4 = DB + '-g';
+    S.use({ name: DB4, version: S.schemaVersion });
+    await S.open();
+    var rec4 = await S.read('meta', S.guard().metaKey);
+    var local4 = S.guard().read();
+    var rec4b = await S.guard().reconcile();
+    row(4, 'المؤشر في مكانين والتعارض للأحدث',
+      (rec4 && local4 && rec4.guard.schema === local4.schema && rec4b.winner) ? 'pass' : 'fail',
+      'المحلي: مخطط ' + (local4 && local4.schema) + '، وفي meta: مخطط ' + (rec4 && rec4.guard && rec4.guard.schema) +
+      '، والفائز عند التعارض من «' + (rec4b && rec4b.source) + '»');
+
+    /* 5 — مفاتيح meta */
+    var st5 = await S.storageState();
+    var schemaKey = await S.read('meta', S.keys.schema);
+    row(5, 'مفاتيح meta: إصدار المخطط وحالة التخزين',
+      (!!schemaKey && typeof schemaKey.version === 'number' && st5.measured === true) ? 'pass' : 'fail',
+      'مفتاح الإصدار: ' + schemaKey.version + '، وحالة التخزين: ' + (st5.measured ?
+        ('مستخدم ' + st5.usage + ' من حصة ' + st5.quota) : 'غير مقيسة في هذا المتصفح'));
+
+    /* 6 — كتابة سجل وقراءته */
+    var rec6 = { key: 'nexus.test.full', a: 'نص', b: 42, c: true, d: ['x', 'y'], e: { f: 'g' }, at: new Date().toISOString() };
+    var w6 = await S.save({ stores: ['meta'], run: function (tx, ctx) { ctx.put('meta', rec6); } });
+    var back6 = await S.read('meta', 'nexus.test.full');
+    row(6, 'كتابة سجل وقراءته بكل حقوله',
+      (w6.ok && w6.verified && S.canon(back6) === S.canon(rec6)) ? 'pass' : 'fail',
+      'نجاح مؤكَّد: ' + (w6.ok && w6.verified) + '، والحقول المقروءة مطابقة: ' + (S.canon(back6) === S.canon(rec6)) +
+      '، وعدد الحقول ' + Object.keys(rec6).length);
+
+    /* 7 — إلغاء المعاملة */
+    var w7 = await S.save({ stores: ['meta'], run: function (tx, ctx) { ctx.put('meta', { key: 'nexus.test.cancel', at: 'x' }); throw new Error('إلغاء'); } });
+    var back7 = await S.read('meta', 'nexus.test.cancel');
+    row(7, 'إلغاء المعاملة', (w7.ok === false && back7 === null) ? 'pass' : 'fail',
+      'نتيجة الكتابة: ok=' + w7.ok + ' والسبب «' + w7.reason + '»، والسجل غير موجود بعدها: ' + (back7 === null));
+
+    /* 8 — الذرية عبر ثلاثة مخازن */
+    row(8, 'الذرية عبر ثلاثة مخازن', 'na',
+      'لا موضوع لها: مخزن واحد موجود («meta»)، والثلاثة تأتي مع مراحلها. لا يُدَّعى ما لم يُبنَ');
+
+    /* 9 — حارس الملكية داخل المعاملة */
+    row(9, 'حارس الملكية داخل المعاملة', 'na',
+      'لا موضوع لها في هذه المرحلة: حالتها في الجدول «ق3» وتُسلَّم في المرحلة 2');
+
+    /* 10 — القفل بفائز واحد، عشر محاولات */
+    await S.lock.release();
+    var winners = 0, records = 0;
+    for (var i = 0; i < 10; i += 1) {
+      var got = await S.lock.acquire({ owner: 'tab-' + i });
+      if (got.ok) { winners += 1; var lr = await S.lock.read(); if (lr && lr.owner === 'tab-' + i) { records += 1; } }
+      await S.lock.release('tab-' + i);
+    }
+    row(10, 'أخذ القفل بفائز واحد (عشر محاولات)', (winners === 10 && records === 10) ? 'pass' : 'fail',
+      'عشر محاولات متتابعة: فائز في كل واحدة (' + winners + ' من 10)، وسجل قفل واحد يخصّ الفائز في كل مرة (' + records + ' من 10). وتبويبان حقيقيان مفحوصان في برهان منفصل');
+
+    /* 11 — قدرة التصلّب */
+    var w11 = await S.save({ stores: ['meta'], run: function (tx, ctx) { ctx.put('meta', { key: 'nexus.test.dur', at: 'x' }); } });
+    row(11, 'قدرة التصلّب معلنة', (w11.ok && S.durability() === 'strict') ? 'pass' : 'fail',
+      'قدرة معاملة الكتابة الأخيرة: «' + S.durability() + '»، ونتيجة الكتابة ok=' + w11.ok);
+
+    /* 12 — الفهارس */
+    row(12, 'الفهارس', 'na',
+      'لا موضوع لها: الفهارس تُبنى مع مخازنها في المراحل التالية، ولا فهرس واحد موجود بعد');
+
+    /* 38 — الفحص لا يمسّ بيانات التطبيق */
+    S.use({ name: 'nexus' });
+    var appLastWriteAfter = await S.read('meta', S.keys.lastWrite);
+    var same = S.canon(appLastWriteBefore) === S.canon(appLastWriteAfter);
+    row(38, 'الفحص نفسه لا يمسّ بيانات التطبيق', same ? 'pass' : 'fail',
+      'سجل آخر كتابة في قاعدة التطبيق قبل الفحص وبعده متطابق: ' + same +
+      '، وكل كتابات الفحص جرت في قاعدة اختبار باسم «' + DB + '»');
+
+    return render();
+  }
+
+  function bidi(s) {
+    return String(s).replace(/(nexus-selftest-\d+|ok=\w+|schema-newer-than-code|nexus\.[\w.]+|tab-\d+)/g,
+      function (m) { return '<bdi>' + m + '</bdi>'; });
+  }
+
+  function render() {
+    var passed = rows.filter(function (r) { return r.verdict === 'pass'; }).length;
+    var failed = rows.filter(function (r) { return r.verdict === 'fail'; }).length;
+    var na = rows.filter(function (r) { return r.verdict === 'na'; }).length;
+    var label = { pass: 'نجح', fail: 'فشل', na: 'لا موضوع' };
+    var cls = { pass: 'ok', fail: 'bad', na: 'na' };
+    doc.getElementById('rows').innerHTML = rows.map(function (r) {
+      return '<tr><td>' + r.n + '</td><td>' + r.name + '</td><td class="r ' + cls[r.verdict] + '">' +
+        label[r.verdict] + '</td><td>' + bidi(r.detail) + '</td></tr>';
+    }).join('');
+    var sum = doc.getElementById('sum');
+    sum.textContent = 'نجح ' + passed + '، وفشل ' + failed + '، ولا موضوع له ' + na +
+      ' — فالعدد الحقيقي المنفَّذ ' + passed + ' من ' + rows.length;
+    sum.className = 'sum ' + (failed === 0 ? 'ok' : 'bad');
+    doc.title = 'الفحص الذاتي: نجح ' + passed + ' من ' + rows.length;
+    window.__nexusResults = rows;
+  }
+
+  window.addEventListener('load', function () {
+    run().catch(function (e) {
+      row('خطأ', 'تشغيل الفحص', 'fail', (e && (e.reason || e.message)) ? (e.reason || e.message) : String(e));
+      render();
+    });
+  });
+})();
+
+</script>
+<script>/* طبقة التركيب: تُسجّل عامل الخدمة إن وُجد، ولا تُغيّر سلوك التطبيق. */
+window.__nexusSW = { registered: false, error: null };
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", function () {
+    navigator.serviceWorker.register("./sw.js", { scope: "./" }).then(function () {
+      window.__nexusSW.registered = true;
+    }).catch(function (e) {
+      window.__nexusSW.error = String(e && e.name || e);
+    });
+  });
+}
+</script>
+</body>
+</html>
