@@ -1,6 +1,6 @@
 /* عامل الخدمة: يخزّن هيكل التطبيق بعد أول فتح، فيعمل بلا شبكة بعدها.
    السياسة: من الكاش أولاً، ثم الشبكة، ثم صفحة التطبيق. الإصدار في اسم الكاش. */
-const CACHE = 'nexus-shell-v1';
+const CACHE = 'nexus-shell-v2';
 const SHELL = ["./", "./index.html", "./selftest.html", "./tests/selftest.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./icon-512-maskable.png", "./apple-touch-icon-180.png"];
 
 self.addEventListener('install', (e) => {
